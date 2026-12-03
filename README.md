@@ -4,23 +4,23 @@ site da loja
 
 ## React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este template oferece uma configuração mínima para executar o React no Vite com HMR e algumas regras do ESLint.
 
-Currently, two official plugins are available:
+Atualmente, existem dois plugins oficiais disponíveis:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) usa [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) usa [SWC](https://swc.rs/)
 
-## React Compiler
+## Compilador do React
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+O Compilador do React está habilitado neste template. Consulte [esta documentação](https://react.dev/learn/react-compiler) para mais informações.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+Observação: isso afetará o desempenho do ambiente de desenvolvimento e da compilação no Vite.
+Você também pode testar o [suporte experimental nativo ao Compilador do React no plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) usando `compiler: true` nas opções do plugin, em vez de usar o plugin do Babel.
 
-## Expanding the ESLint configuration
+## Ampliando a configuração do ESLint
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Se você estiver desenvolvendo uma aplicação para produção, recomendamos atualizar a configuração para habilitar regras de lint com reconhecimento de tipos:
 
 ```js
 export default defineConfig([
@@ -28,30 +28,30 @@ export default defineConfig([
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
-      // Other configs...
+      // Outras configurações...
 
-      // Remove tseslint.configs.recommended and replace with this
+      // Remova tseslint.configs.recommended e substitua por isto
       tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
+      // Como alternativa, use isto para regras mais rigorosas
       tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
+      // Opcionalmente, adicione isto para regras de estilo
       tseslint.configs.stylisticTypeChecked,
 
-      // Other configs...
+      // Outras configurações...
     ],
     languageOptions: {
       parserOptions: {
         project: ['./tsconfig.node.json', './tsconfig.app.json'],
         tsconfigRootDir: import.meta.dirname,
       },
-      // other options...
+      // outras opções...
     },
   },
 ])
 
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Você também pode instalar [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) e [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) para regras de lint específicas do React:
 
 ```js
 // eslint.config.js
@@ -63,10 +63,10 @@ export default defineConfig([
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
-      // Other configs...
-      // Enable lint rules for React
+      // Outras configurações...
+      // Habilite as regras de lint para React
       reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
+      // Habilite as regras de lint para React DOM
       reactDom.configs.recommended,
     ],
     languageOptions: {
@@ -74,7 +74,7 @@ export default defineConfig([
         project: ['./tsconfig.node.json', './tsconfig.app.json'],
         tsconfigRootDir: import.meta.dirname,
       },
-      // other options...
+      // outras opções...
     },
   },
 ])
