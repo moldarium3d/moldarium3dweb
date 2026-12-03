@@ -67,6 +67,7 @@ function App() {
           </a>
 
           <nav className="main-nav" aria-label="Navegação principal">
+            <a>Catálogo</a>
             <a href="#catalogo">O que fazemos</a>
             <a href="#diferenciais">Por que resina</a>
             <a href="#como-funciona">Como funciona</a>
