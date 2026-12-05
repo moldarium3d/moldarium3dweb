@@ -1,6 +1,5 @@
 import {
   ArrowRightOutlined,
-  BoxPlotOutlined,
   CheckCircleFilled,
   ExperimentOutlined,
   SafetyCertificateOutlined,
@@ -9,6 +8,7 @@ import {
 } from '@ant-design/icons';
 import { Button, Card, ConfigProvider, Tag } from 'antd';
 import './App.css';
+import LinkHome from './assets/components/link_home';
 import logoMoldarium3D from './assets/svgs/logo_moldarium3d.svg';
 
 const benefits = [
@@ -38,7 +38,7 @@ function App() {
       theme={{
         token: {
           colorPrimary: '#7252e8',
-          colorText: '#282536',
+          colorText: '#3f366a',
           colorTextSecondary: '#706d7e',
           borderRadius: 12,
           fontFamily: "'Segoe UI', Arial, sans-serif",
@@ -46,33 +46,15 @@ function App() {
       }}
     >
       <div className="site-shell" id="inicio">
-        <div className="announcement">
-          Peças personalizadas impressas em resina
-          <span aria-hidden="true"> · </span>
-          <a href="#como-funciona">Veja como funciona</a>
-          <ArrowRightOutlined aria-hidden="true" />
-        </div>
-
+        {/* <BarraSuperior /> */}
         <header className="site-header">
-          <a className="brand" href="#inicio" aria-label="Moldarium 3D, início">
-            <span className="brand-logo" aria-hidden="true">
-              <img src={logoMoldarium3D} className="logo" alt="Moldarium 3D" />
-            </span>
-            <span className="brand-copy">
-              <strong>
-                MOLDARIUM<span>3D</span>
-              </strong>
-              <small>IMPRESSÃO EM RESINA</small>
-            </span>
-          </a>
-
+          <LinkHome />
           <nav className="main-nav" aria-label="Navegação principal">
-            <a>Catálogo</a>
-            <a href="#catalogo">O que fazemos</a>
-            <a href="#diferenciais">Por que resina</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="#diferenciais">O que fazemos</a>
+            <a href="#catalogo">Por que resina</a>
             <a href="#como-funciona">Como funciona</a>
           </nav>
-
           <Button
             className="header-cta"
             href={whatsappLink(
@@ -344,7 +326,7 @@ function App() {
 
           <section className="closing-cta">
             <div className="closing-icon" aria-hidden="true">
-              <BoxPlotOutlined />
+              <img src={logoMoldarium3D} className="logo" alt="Moldarium 3D" />
             </div>
             <div>
               <span className="closing-kicker">
@@ -370,7 +352,7 @@ function App() {
 
         <footer className="site-footer">
           <a className="footer-brand" href="#inicio">
-            <BoxPlotOutlined />
+            <img src={logoMoldarium3D} className="logo" alt="Moldarium 3D" />
             MOLDARIUM<span>3D</span>
           </a>
           <span>Peças personalizadas, impressas em resina.</span>
