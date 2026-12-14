@@ -1,0 +1,44 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function ownsUser(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function validProfilePhoto() {
+      return !('fotoDataUrl' in request.resource.data)
+        || (
+          request.resource.data.fotoDataUrl is string
+          && request.resource.data.fotoDataUrl.size() <= 350000
+          && request.resource.data.fotoDataUrl.matches(
+            '^data:image/jpeg;base64,[A-Za-z0-9+/]+={0,2}$'
+          )
+        );
+    }
+
+    match /usuarios/{userId} {
+      allow read: if ownsUser(userId);
+      allow create, update: if ownsUser(userId) && validProfilePhoto();
+      allow delete: if ownsUser(userId);
+
+      match /enderecos/{enderecoId} {
+        allow read, write: if ownsUser(userId);
+      }
+    }
+
+    match /pedidos/{pedidoId} {
+      allow get, list: if isSignedIn()
+        && resource.data.usuarioId == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

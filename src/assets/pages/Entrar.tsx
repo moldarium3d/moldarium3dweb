@@ -10,7 +10,7 @@ import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import '../../App.css';
-import { auth } from '../../firebase';
+import { auth } from '../../firebaseAuth';
 import './login.css';
 
 interface LoginFields {

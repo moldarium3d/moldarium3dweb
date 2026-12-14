@@ -11,7 +11,7 @@ import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import '../../App.css';
-import { auth } from '../../firebase';
+import { auth } from '../../firebaseAuth';
 import './login.css';
 
 interface CadastroFields {

@@ -4,24 +4,24 @@
   place-items: center;
   padding: 32px 16px;
   background:
-    radial-gradient(ellipse at 50% 0, #7252e82b, transparent 55%),
-    #100e17;
+    radial-gradient(ellipse at 50% 0, #7252e833, transparent 55%),
+    #0b0a10;
 }
 
 .signup-card {
   width: min(100%, 440px);
   padding: 32px;
-  border: 1px solid #ebe8f2;
+  border: 1px solid #34313e;
   border-radius: 20px;
-  background: #fff;
-  box-shadow: 0 24px 80px #00000052;
+  background: #17151f;
+  box-shadow: 0 24px 80px #00000080;
 }
 
 .signup-back-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #716d7b;
+  color: #b0abba;
   font-size: 13px;
   text-decoration: none;
 }
@@ -42,8 +42,8 @@
   place-items: center;
   margin: 0 auto 15px;
   border-radius: 16px;
-  color: #7252e8;
-  background: #f1edff;
+  color: #c5b6ff;
+  background: #29233d;
   font-size: 22px;
 }
 
@@ -58,7 +58,7 @@
 .signup-heading .ant-typography h1,
 .signup-heading h1.ant-typography {
   margin: 8px 0 5px;
-  color: #262333;
+  color: #f2eff8;
   font-size: 28px;
   font-weight: 750;
   letter-spacing: -0.04em;
@@ -66,7 +66,7 @@
 
 .signup-heading p.ant-typography {
   margin: 0;
-  color: #716e7d;
+  color: #b0abba;
   font-size: 13px;
 }
 
@@ -75,7 +75,7 @@
 }
 
 .signup-card .ant-form-item-label > label {
-  color: #413d4e;
+  color: #e2deeb;
   font-size: 13px;
   font-weight: 600;
 }
@@ -87,7 +87,7 @@
 
 .signup-card .ant-input-prefix {
   margin-inline-end: 10px;
-  color: #918ca0;
+  color: #aaa5b7;
 }
 
 .signup-alert {
@@ -105,7 +105,7 @@
 
 .signup-switch {
   margin: 20px 0 0;
-  color: #716e7d;
+  color: #b0abba;
   font-size: 13px;
   text-align: center;
 }

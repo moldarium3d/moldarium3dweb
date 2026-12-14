@@ -6,7 +6,7 @@ import {
   SettingOutlined,
   StarOutlined,
 } from '@ant-design/icons';
-import { Button, Card, ConfigProvider, Tag } from 'antd';
+import { Button, Card, ConfigProvider, Tag, theme } from 'antd';
 import './App.css';
 import LinkHome from './assets/components/link_home';
 import logoMoldarium3D from './assets/svgs/logo_moldarium3d.svg';
@@ -36,10 +36,12 @@ function App() {
   return (
     <ConfigProvider
       theme={{
+        algorithm: theme.darkAlgorithm,
         token: {
-          colorPrimary: '#7252e8',
-          colorText: '#3f366a',
-          colorTextSecondary: '#706d7e',
+          colorPrimary: '#9b83ff',
+          colorBgBase: '#0b0a10',
+          colorTextBase: '#f2eff8',
+          colorBorder: '#353140',
           borderRadius: 12,
           fontFamily: "'Segoe UI', Arial, sans-serif",
         },

@@ -4,14 +4,14 @@ import {
   LogoutOutlined,
   UserOutlined,
 } from '@ant-design/icons';
-import { Alert, Button, ConfigProvider, Dropdown, Layout } from 'antd';
+import { Alert, Button, Dropdown, Layout } from 'antd';
 import Link from 'antd/es/typography/Link';
 import { FirebaseError } from 'firebase/app';
 import { onAuthStateChanged, signOut, type User } from 'firebase/auth';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../../App.css';
-import { auth } from '../../firebase';
+import { auth } from '../../firebaseAuth';
 import Rodape from '../components/barraInferior';
 import LinkHome from '../components/link_home';
 import Catalogo from './Catalogo';
@@ -28,7 +28,7 @@ const { Header, Content, Footer } = Layout,
   ],
   whatsappLink = (message: string) =>
     `https://wa.me/5585996623379?text=${encodeURIComponent(message)}`,
-  fundo = '#000';
+  fundo = '#0b0a10';
 
 export default function Home() {
   const navigate = useNavigate();
@@ -72,144 +72,123 @@ export default function Home() {
   };
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: '#7252e8',
-          colorText: '#3f366a',
-          colorTextSecondary: '#706d7e',
-          borderRadius: 12,
-          fontFamily: "'Segoe UI', Arial, sans-serif",
-        },
-      }}
-    >
-      <Layout style={{ minHeight: '100vh', background: fundo }}>
-        <Header
-          className="home-header"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 16,
-            background: fundo,
-          }}
-        >
-          <LinkHome />
-          <div className="main-nav" aria-label="Navegação principal">
-            {itens.map((item) => (
-              <Link
-                key={item.key}
-                href={item.key}
-                onClick={(event) => {
-                  event.preventDefault();
-                  setSelectedKey(item.key);
-                }}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-          <Button
-            className="header-cta"
-            href={whatsappLink(
-              'Olá! Gostaria de pedir um orçamento para uma peça personalizada em resina.',
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Pedir orçamento <ArrowRightOutlined />
-          </Button>
-          {!authPronto ? (
-            <Button
-              shape="circle"
-              loading
-              disabled
-              aria-label="Verificando sessão"
-            />
-          ) : usuario ? (
-            <Dropdown
-              placement="bottomRight"
-              trigger={['click']}
-              menu={{
-                items: [
-                  {
-                    key: 'account',
-                    label: (
-                      <div className="account-menu-user">
-                        <span>Conectado como</span>
-                        <strong>
-                          {usuario.displayName ||
-                            usuario.email ||
-                            'Conta conectada'}
-                        </strong>
-                      </div>
-                    ),
-                    disabled: true,
-                  },
-                  { type: 'divider' },
-                  {
-                    key: 'logout',
-                    icon: <LogoutOutlined />,
-                    label: 'Sair da conta',
-                  },
-                ],
-                onClick: ({ key }) => {
-                  if (key === 'logout') {
-                    void sair();
-                  }
-                },
+    <Layout style={{ minHeight: '100vh', background: fundo }}>
+      <Header
+        className="home-header"
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 16,
+          background: fundo,
+        }}
+      >
+        <LinkHome />
+        <div className="main-nav" aria-label="Navegação principal">
+          {itens.map((item) => (
+            <Link
+              key={item.key}
+              href={item.key}
+              onClick={(event) => {
+                event.preventDefault();
+                setSelectedKey(item.key);
               }}
             >
-              <Button
-                className="account-trigger"
-                icon={<UserOutlined />}
-                aria-label="Conta conectada. Abrir opções da conta"
-              >
-                <span className="account-trigger-label">
-                  {usuario.displayName ||
-                    usuario.email?.split('@')[0] ||
-                    'Minha conta'}
-                </span>
-                <DownOutlined />
-              </Button>
-            </Dropdown>
-          ) : (
-            <Button
-              id="user"
-              shape="circle"
-              icon={<UserOutlined />}
-              aria-label="Entrar/Criar conta"
-              title="Entrar/Criar conta"
-              onClick={() => navigate('/login')}
-            />
+              {item.label}
+            </Link>
+          ))}
+        </div>
+        <Button
+          className="header-cta"
+          href={whatsappLink(
+            'Olá! Gostaria de pedir um orçamento para uma peça personalizada em resina.',
           )}
-        </Header>
-        {erroAuth && (
-          <Alert
-            type="error"
-            showIcon
-            title={erroAuth}
-            style={{ margin: '12px 24px' }}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Pedir orçamento <ArrowRightOutlined />
+        </Button>
+        {!authPronto ? (
+          <Button
+            shape="circle"
+            loading
+            disabled
+            aria-label="Verificando sessão"
           />
-        )}
-        <Content style={{ padding: '0 48px' }}>
-          <div
-            style={{
-              minHeight: 280,
-              padding: 24,
+        ) : usuario ? (
+          <Dropdown
+            placement="bottomRight"
+            trigger={['click']}
+            menu={{
+              items: [
+                // {key: 'account',label: (<div className="account-menu-user"><span>Conectado como</span><strong>{usuario.displayName ||usuario.email ||'Conta conectada'}</strong></div>),disabled: true,},{ type: 'divider' },
+                {
+                  key: 'profile',
+                  icon: <UserOutlined />,
+                  label: 'Minha conta',
+                },
+                {
+                  key: 'logout',
+                  icon: <LogoutOutlined />,
+                  label: 'Sair da conta',
+                },
+              ],
+              onClick: ({ key }) => {
+                if (key === 'logout') {
+                  void sair();
+                } else if (key === 'profile') {
+                  navigate('/conta');
+                }
+              },
             }}
           >
-            {selectedKey === '#inicio' && <Inicio />}
-            {selectedKey === '#catalogo' && <Catalogo />}
-            {selectedKey === '#sobre' && <Sobre />}
-            {selectedKey === '#contato' && <Contato />}
-          </div>
-        </Content>
-        <Footer
-          style={{ textAlign: 'center', background: fundo, color: '#fff' }}
+            <Button
+              className="account-trigger"
+              icon={<UserOutlined />}
+              aria-label="Conta conectada. Abrir opções da conta"
+            >
+              <span className="account-trigger-label">
+                {usuario.displayName ||
+                  usuario.email?.split('@')[0] ||
+                  'Minha conta'}
+              </span>
+              <DownOutlined />
+            </Button>
+          </Dropdown>
+        ) : (
+          <Button
+            id="user"
+            shape="circle"
+            icon={<UserOutlined />}
+            aria-label="Entrar/Criar conta"
+            title="Entrar/Criar conta"
+            onClick={() => navigate('/login')}
+          />
+        )}
+      </Header>
+      {erroAuth && (
+        <Alert
+          type="error"
+          showIcon
+          title={erroAuth}
+          style={{ margin: '12px 24px' }}
+        />
+      )}
+      <Content style={{ padding: '0 48px' }}>
+        <div
+          style={{
+            minHeight: 280,
+            padding: 24,
+          }}
         >
-          <Rodape />
-        </Footer>
-      </Layout>
-    </ConfigProvider>
+          {selectedKey === '#inicio' && <Inicio />}
+          {selectedKey === '#catalogo' && <Catalogo />}
+          {selectedKey === '#sobre' && <Sobre />}
+          {selectedKey === '#contato' && <Contato />}
+        </div>
+      </Content>
+      <Footer style={{ textAlign: 'center', background: fundo, color: '#fff' }}>
+        <Rodape />
+      </Footer>
+    </Layout>
   );
 }

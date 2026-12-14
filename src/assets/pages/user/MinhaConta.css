@@ -1,0 +1,297 @@
+.account-page {
+  min-height: 100vh;
+  padding: 28px 0 64px;
+  color: #f2eff8;
+  background: #0b0a10;
+}
+
+.account-container {
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.account-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.account-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #b7a4ff;
+  font-weight: 600;
+}
+
+.account-back-link:hover {
+  color: #d3c7ff;
+}
+
+.account-welcome {
+  margin-bottom: 24px;
+  border: 1px solid #302d39;
+  background: #17151f;
+  box-shadow: 0 8px 26px rgb(0 0 0 / 22%);
+}
+
+.account-welcome-content {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.account-avatar {
+  flex: 0 0 auto;
+  color: #fff;
+  background: linear-gradient(140deg, #7252e8, #a795f4);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.account-avatar-control {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.account-avatar-hint {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.account-welcome-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.account-welcome-copy h1 {
+  margin: 2px 0 4px;
+  color: #f2eff8;
+  font-size: clamp(22px, 3vw, 30px);
+}
+
+.account-summary {
+  height: 100%;
+  border: 1px solid #302d39;
+  background: #17151f;
+  box-shadow: 0 8px 26px rgb(0 0 0 / 20%);
+}
+
+.account-summary .ant-statistic-title {
+  color: #b0abba;
+}
+
+.account-sidebar {
+  border: 1px solid #302d39;
+  background: #17151f;
+  box-shadow: 0 8px 26px rgb(0 0 0 / 20%);
+}
+
+.account-sidebar .ant-card-body {
+  padding: 10px;
+}
+
+.account-sidebar .ant-menu {
+  border-inline-end: 0;
+}
+
+.account-sidebar .ant-menu-item {
+  min-height: 48px;
+  margin-inline: 0;
+}
+
+.account-content {
+  min-height: 460px;
+}
+
+.account-section-card {
+  border: 1px solid #302d39;
+  background: #17151f;
+  box-shadow: 0 8px 26px rgb(0 0 0 / 20%);
+}
+
+.account-section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.account-section-heading h2 {
+  margin: 0 0 5px;
+  color: #f2eff8;
+  font-size: 22px;
+}
+
+.account-section-heading p {
+  margin: 0;
+  color: #b0abba;
+}
+
+.account-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.account-address-card {
+  height: 100%;
+  border: 1px solid #302d39;
+  background: #17151f;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.account-address-card.is-primary {
+  border-color: #7661bf;
+  box-shadow: 0 6px 20px rgb(114 82 232 / 18%);
+}
+
+.account-address-card .ant-card-head {
+  min-height: 54px;
+}
+
+.account-address-lines {
+  min-height: 112px;
+  color: #d0cbd9;
+  line-height: 1.7;
+}
+
+.account-order-card {
+  border: 1px solid #302d39;
+  background: #17151f;
+  box-shadow: 0 5px 18px rgb(0 0 0 / 18%);
+}
+
+.account-orders-list {
+  display: grid;
+  gap: 16px;
+}
+
+.account-order-header,
+.account-order-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.account-order-header {
+  padding-bottom: 15px;
+  border-bottom: 1px solid #302d39;
+}
+
+.account-order-items {
+  padding: 16px 0;
+}
+
+.account-order-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.account-product-thumb {
+  flex: 0 0 auto;
+  color: #c5b6ff;
+  background: #29233d;
+}
+
+.account-order-footer {
+  padding-top: 14px;
+  border-top: 1px solid #302d39;
+}
+
+.account-order-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.account-order-modal .ant-steps {
+  margin: 20px 0 28px;
+}
+
+.account-detail-block {
+  height: 100%;
+  padding: 16px;
+  border: 1px solid #34313e;
+  border-radius: 12px;
+  background: #1c1a25;
+}
+
+.account-detail-block h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+@media (max-width: 767px) {
+  .account-page {
+    padding-top: 18px;
+  }
+
+  .account-container {
+    width: min(100% - 24px, 600px);
+  }
+
+  .account-welcome-content {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .account-welcome .ant-card-body {
+    padding: 18px;
+  }
+
+  .account-welcome-copy .ant-tag {
+    margin-top: 7px;
+  }
+
+  .account-sidebar .ant-card-body {
+    overflow-x: auto;
+  }
+
+  .account-sidebar .ant-menu {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .account-sidebar .ant-menu-item {
+    padding-inline: 12px;
+  }
+
+  .account-section-heading,
+  .account-order-header,
+  .account-order-footer {
+    align-items: flex-start;
+  }
+
+  .account-order-filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .account-order-filters .ant-radio-group {
+    display: flex;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .account-order-filters .ant-radio-button-wrapper {
+    flex: 0 0 auto;
+  }
+
+  .account-order-footer {
+    flex-direction: column;
+  }
+}
