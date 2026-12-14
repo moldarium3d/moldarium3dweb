@@ -1,9 +1,20 @@
+import { Link } from 'react-router-dom';
+import type { MouseEventHandler } from 'react';
+import '../../App.css';
 import logoMoldarium3D from '../svgs/logo_moldarium3d.svg';
 
-export default function LinkHome() {
-  // const siteHome = 'https://moldarium3d.github.io/moldarium3dweb/';
+interface LinkHomeProps {
+  onClick?: MouseEventHandler<HTMLAnchorElement>;
+}
+
+export default function LinkHome({ onClick }: LinkHomeProps) {
   return (
-    <a className="brand" href="/" aria-label="Moldarium 3D, início">
+    <Link
+      className="brand"
+      to="/"
+      aria-label="Moldarium 3D, início"
+      onClick={onClick}
+    >
       <span className="brand-logo" aria-hidden="true">
         <img src={logoMoldarium3D} className="logo" alt="Moldarium 3D" />
       </span>
@@ -13,6 +24,6 @@ export default function LinkHome() {
         </strong>
         <small>IMPRESSÃO EM RESINA</small>
       </span>
-    </a>
+    </Link>
   );
 }

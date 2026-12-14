@@ -7,6 +7,7 @@ import {
   UserOutlined,
   WalletOutlined,
 } from '@ant-design/icons';
+import type { MenuProps } from 'antd';
 import {
   Alert,
   Avatar,
@@ -23,23 +24,24 @@ import {
   Tag,
   Typography,
 } from 'antd';
-import type { MenuProps } from 'antd';
 import { onAuthStateChanged, type User as FirebaseUser } from 'firebase/auth';
 import type { ChangeEvent } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
+import '../../../App.css';
 import { auth } from '../../../firebaseAuth';
+import logoMoldarium3D from '../../svgs/logo_m.svg';
 import DadosPessoais from './DadosPessoais';
 import MeusEnderecos from './MeusEnderecos';
 import MeusPedidos from './MeusPedidos';
+import './MinhaConta.css';
+import type { Endereco, Pedido, Usuario } from './types';
 import {
   buscarDadosUsuario,
   listarEnderecos,
   listarPedidosUsuario,
   salvarFotoUsuario,
 } from './userProfileService';
-import './MinhaConta.css';
-import type { Endereco, Pedido, Usuario } from './types';
 
 const { Text } = Typography;
 
@@ -209,7 +211,9 @@ export default function MinhaContaPage() {
           setProfileError(null);
         },
         (error) => {
-          setAuthError(mensagemErro(error, 'Não foi possível verificar sua sessão.'));
+          setAuthError(
+            mensagemErro(error, 'Não foi possível verificar sua sessão.'),
+          );
           setAuthLoading(false);
         },
       ),
@@ -282,7 +286,9 @@ export default function MinhaContaPage() {
 
     const uid = firebaseUser?.uid;
     if (!uid) {
-      messageApi.error('Sua sessão expirou. Entre novamente para alterar a foto.');
+      messageApi.error(
+        'Sua sessão expirou. Entre novamente para alterar a foto.',
+      );
       return;
     }
 
@@ -290,9 +296,7 @@ export default function MinhaContaPage() {
     try {
       const fotoDataUrl = await comprimirFoto(file);
       await salvarFotoUsuario(uid, fotoDataUrl);
-      setUsuario((atual) =>
-        atual ? { ...atual, fotoDataUrl } : atual,
-      );
+      setUsuario((atual) => (atual ? { ...atual, fotoDataUrl } : atual));
       messageApi.success('Sua foto de perfil foi atualizada.');
     } catch (error) {
       messageApi.error(
@@ -316,7 +320,7 @@ export default function MinhaContaPage() {
           <Alert
             type="error"
             showIcon
-            message="Não foi possível verificar sua sessão."
+            title="Não foi possível verificar sua sessão."
             description={authError}
           />
         </div>
@@ -335,7 +339,7 @@ export default function MinhaContaPage() {
           <Alert
             type="error"
             showIcon
-            message="Não foi possível carregar sua conta."
+            title="Não foi possível carregar sua conta."
             description={profileError}
             action={
               <Button
@@ -370,6 +374,11 @@ export default function MinhaContaPage() {
                 { title: <Link to="/">Início</Link> },
                 { title: 'Minha conta' },
               ]}
+            />
+            <Avatar
+              size={50}
+              shape="square"
+              icon={<img src={logoMoldarium3D} alt="Logo da Moldarium 3D" />}
             />
             <Link to="/" className="account-back-link">
               <ArrowLeftOutlined /> Voltar à loja
@@ -410,8 +419,13 @@ export default function MinhaContaPage() {
                 <Text type="secondary">Minha conta</Text>
                 <h1>
                   Olá,{' '}
-                  {(usuario.nomeCompleto || firebaseUser.displayName || 'cliente')
-                    .split(' ')[0]}
+                  {
+                    (
+                      usuario.nomeCompleto ||
+                      firebaseUser.displayName ||
+                      'cliente'
+                    ).split(' ')[0]
+                  }
                   !
                 </h1>
                 <Text>{usuario.email || firebaseUser.email}</Text>

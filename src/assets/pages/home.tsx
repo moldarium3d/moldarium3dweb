@@ -21,7 +21,7 @@ import Sobre from './Sobre';
 
 const { Header, Content, Footer } = Layout,
   itens = [
-    { key: '#inicio', label: 'Home' },
+    // { key: '#inicio', label: 'Home' },
     { key: '#catalogo', label: 'Catálogo' },
     { key: '#contato', label: 'Contato' },
     { key: '#sobre', label: 'Sobre' },
@@ -82,7 +82,13 @@ export default function Home() {
           background: fundo,
         }}
       >
-        <LinkHome />
+        <LinkHome
+          onClick={(event) => {
+            event.preventDefault();
+            setSelectedKey('#inicio');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
         <div className="main-nav" aria-label="Navegação principal">
           {itens.map((item) => (
             <Link
