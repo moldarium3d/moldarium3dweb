@@ -1,19 +1,11 @@
 import {
   ArrowRightOutlined,
-  CheckCircleFilled,
   DownOutlined,
   LogoutOutlined,
   UserOutlined,
 } from '@ant-design/icons';
-import {
-  Alert,
-  Button,
-  ConfigProvider,
-  Dropdown,
-  Layout,
-  Menu,
-  type MenuProps,
-} from 'antd';
+import { Alert, Button, ConfigProvider, Dropdown, Layout } from 'antd';
+import Link from 'antd/es/typography/Link';
 import { FirebaseError } from 'firebase/app';
 import { onAuthStateChanged, signOut, type User } from 'firebase/auth';
 import { useEffect, useState } from 'react';
@@ -28,11 +20,11 @@ import Inicio from './Inicio';
 import Sobre from './Sobre';
 
 const { Header, Content, Footer } = Layout,
-  items = [
+  itens = [
     { key: '#inicio', label: 'Home' },
     { key: '#catalogo', label: 'Catálogo' },
-    { key: '#sobre', label: 'Sobre' },
     { key: '#contato', label: 'Contato' },
+    { key: '#sobre', label: 'Sobre' },
   ],
   whatsappLink = (message: string) =>
     `https://wa.me/5585996623379?text=${encodeURIComponent(message)}`,
@@ -43,10 +35,7 @@ export default function Home() {
   const [usuario, setUsuario] = useState<User | null>(null);
   const [authPronto, setAuthPronto] = useState(false);
   const [erroAuth, setErroAuth] = useState<string | null>(null);
-  const [selectedKey, setSelectedKey] = useState('#inicio'),
-    handleMenuClick: MenuProps['onClick'] = (e) => {
-      setSelectedKey(e.key);
-    };
+  const [selectedKey, setSelectedKey] = useState('#inicio');
 
   useEffect(
     () =>
@@ -105,22 +94,30 @@ export default function Home() {
           }}
         >
           <LinkHome />
-          <Menu
-            className="main-nav"
-            aria-label="Navegação principal"
-            theme="dark"
-            mode="horizontal"
-            onClick={handleMenuClick}
-            items={items}
-            style={{
-              flex: 1,
-              minWidth: 0,
-              display: 'flex',
-              justifyContent: 'center',
-              borderBottom: 0,
-              background: fundo,
-            }}
-          />
+          <div className="main-nav" aria-label="Navegação principal">
+            {itens.map((item) => (
+              <Link
+                key={item.key}
+                href={item.key}
+                onClick={(event) => {
+                  event.preventDefault();
+                  setSelectedKey(item.key);
+                }}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+          <Button
+            className="header-cta"
+            href={whatsappLink(
+              'Olá! Gostaria de pedir um orçamento para uma peça personalizada em resina.',
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Pedir orçamento <ArrowRightOutlined />
+          </Button>
           {!authPronto ? (
             <Button
               shape="circle"
@@ -164,7 +161,7 @@ export default function Home() {
             >
               <Button
                 className="account-trigger"
-                icon={<CheckCircleFilled />}
+                icon={<UserOutlined />}
                 aria-label="Conta conectada. Abrir opções da conta"
               >
                 <span className="account-trigger-label">
@@ -185,16 +182,6 @@ export default function Home() {
               onClick={() => navigate('/login')}
             />
           )}
-          <Button
-            className="header-cta"
-            href={whatsappLink(
-              'Olá! Gostaria de pedir um orçamento para uma peça personalizada em resina.',
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Pedir orçamento <ArrowRightOutlined />
-          </Button>
         </Header>
         {erroAuth && (
           <Alert

@@ -9,7 +9,7 @@ export default function Catalogo() {
       </p>
       <p>
         Explore nossas opções e descubra como podemos ajudá-lo a transformar
-        suas ideias em realidade.
+        suas ideias em realidade. Gratidão.
       </p>
     </div>
   );
