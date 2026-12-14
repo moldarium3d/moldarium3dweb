@@ -8,8 +8,15 @@ export default function Rodape() {
         MOLDARIUM<span>3D</span>
       </a>
       <span>Peças personalizadas, impressas em resina.</span>
-      <a href="#inicio" className="back-to-top">
-        Voltar ao início ↑
+      <a
+        href="#inicio"
+        className="back-to-top"
+        onClick={(event) => {
+          event.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      >
+        Voltar ao topo ↑
       </a>
     </footer>
   );

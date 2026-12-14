@@ -1,8 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import Entrar from './assets/pages/Entrar';
 import Home from './assets/pages/home';
-import Entrar from './assets/pages/entrar';
 import Cadastro from './assets/pages/login';
 // import App from './App.tsx';
 import './index.css';

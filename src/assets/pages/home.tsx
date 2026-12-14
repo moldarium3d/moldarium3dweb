@@ -204,7 +204,9 @@ export default function Home() {
             {selectedKey === '#contato' && <Contato />}
           </div>
         </Content>
-        <Footer style={{ textAlign: 'center' }}>
+        <Footer
+          style={{ textAlign: 'center', background: fundo, color: '#fff' }}
+        >
           <Rodape />
         </Footer>
       </Layout>
